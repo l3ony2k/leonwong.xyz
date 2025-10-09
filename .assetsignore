@@ -1,0 +1,11 @@
+node_modules/
+.git/
+.vscode/
+.wrangler/
+package*.json
+README.md
+.gitignore
+.gitattributes
+wrangler.toml
+.assetsignore
+package.json

@@ -36,12 +36,15 @@ const siteConfig = {
           links: [
             { text: "are.na", url: "https://are.na/lok" },
             { text: "bsky", url: "https://lok.on.computer" },
-            { text: "omg.lol", url: "https://lok.omg.lol" },
+            // { text: "omg.lol", url: "https://lok.omg.lol" },
             { text: "special.fish", url: "https://special.fish/lok" },
             { text: "sr.ht", url: "https://sr.ht/~lok" },
-            // { text: "nekoweb", url: "https://lok.nekoweb.org" },
+            { text: "codeburg", url: "https://codeburg.com/lok"}, 
+            { text: "nekoweb", url: "https://lok.nekoweb.org" },
+            { text: "fediverse", url: "https://rex.cat/@lok" },
             { text: "neodb", url: "https://neodb.social/users/lok" },
-            { text: "signal", url: "https://signal.me/#eu/8Q-JFgLhjGbsPSfgMHep65NmUJNKxTr1uyO-arsGq6AUf2ZaxrtPHY4WLiLrwm9D" }
+            { text: "signal", url: "https://signal.me/#eu/8Q-JFgLhjGbsPSfgMHep65NmUJNKxTr1uyO-arsGq6AUf2ZaxrtPHY4WLiLrwm9D" },
+            { text: "matrix", url: "https://matrix.to/#/@lok:mtx.owu.one" }
           ]
         },
         {
@@ -53,7 +56,7 @@ const siteConfig = {
             { text: "reddit", url: "https://reddit.com/user/l3on_y2k" },
             { text: "telegram", url: "https://t.me/l3on_y2k" },
             { text: "letterboxd", url: "https://letterboxd.com/l3on_y2k/" },
-            { text: "mail", url: "mailto:l3on.y2k@gmail.com" }
+            { text: "mail", url: "mailto:l3on.y2k@proton.me" }
           ]
         }
       ]

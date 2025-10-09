@@ -1,13 +1,9 @@
 name = "leonw-ong"
 compatibility_date = "2025-08-15"
 
-# Build configuration
-[build]
-command = "npm run build"
-
 # Static assets configuration for Workers
 [assets]
-directory = "./dist"
+directory = "."
 not_found_handling = "single-page-application"
 
 # Enable preview URLs

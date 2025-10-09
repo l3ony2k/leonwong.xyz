@@ -669,7 +669,7 @@ a:hover {
     /* Show mobile layout */
     margin: 10px;
     /* Add margin like desktop */
-    height: calc(100vh - 20px - 50px);
+    /* height: calc(100vh - 20px - 50px); */
     /* Account for margins and header (header is ~42px + padding) */
     border: 1px solid var(--detail-border);
     background-color: var(--detail-bg);
