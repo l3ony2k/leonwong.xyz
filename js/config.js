@@ -44,7 +44,8 @@ const siteConfig = {
             { text: "fediverse", url: "https://rex.cat/@lok" },
             { text: "neodb", url: "https://neodb.social/users/lok" },
             { text: "signal", url: "https://signal.me/#eu/8Q-JFgLhjGbsPSfgMHep65NmUJNKxTr1uyO-arsGq6AUf2ZaxrtPHY4WLiLrwm9D" },
-            { text: "matrix", url: "https://matrix.to/#/@lok:mtx.owu.one" }
+            { text: "matrix", url: "https://matrix.to/#/@lok:mtx.owu.one" },
+            { text: "xmpp", url: "https://xmpp.link/#lok@yax.im" }
           ]
         },
         {
