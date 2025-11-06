@@ -1,7 +1,7 @@
 const siteConfig = {
   // Personal information
   profile: {
-    name: "leonw.ong"
+    name: "leonw.ong",
   },
 
   // About section with HTML content support
@@ -20,7 +20,7 @@ const siteConfig = {
       <p>
         There are <span class="tinylytics_hits">00</span> views on this page so far, and you can click the button below to send some positive vibes my way. <button class="tinylytics_kudos">👋00</button>
       </p>
-    `
+    `,
   },
 
   // Button configurations
@@ -39,14 +39,14 @@ const siteConfig = {
             // { text: "omg.lol", url: "https://lok.omg.lol" },
             { text: "special.fish", url: "https://special.fish/lok" },
             { text: "sr.ht", url: "https://sr.ht/~lok" },
-            { text: "codeburg", url: "https://codeburg.com/lok"}, 
+            { text: "codeburg", url: "https://codeburg.com/lok" },
             { text: "nekoweb", url: "https://lok.nekoweb.org" },
-            { text: "fediverse", url: "https://rex.cat/@lok" },
+            { text: "mastodon", url: "https://rex.cat/@lok" },
             { text: "neodb", url: "https://neodb.social/users/lok" },
             { text: "signal", url: "https://signal.me/#eu/8Q-JFgLhjGbsPSfgMHep65NmUJNKxTr1uyO-arsGq6AUf2ZaxrtPHY4WLiLrwm9D" },
             { text: "matrix", url: "https://matrix.to/#/@lok:mtx.owu.one" },
-            { text: "xmpp", url: "https://xmpp.link/#lok@xmpp.is" }
-          ]
+            { text: "xmpp", url: "https://xmpp.link/#lok@xmpp.is" },
+          ],
         },
         {
           title: "@l3on_y2k",
@@ -57,10 +57,10 @@ const siteConfig = {
             { text: "reddit", url: "https://reddit.com/user/l3on_y2k" },
             { text: "telegram", url: "https://t.me/l3on_y2k" },
             { text: "letterboxd", url: "https://letterboxd.com/l3on_y2k/" },
-            { text: "mail", url: "mailto:l3on.y2k@proton.me" }
-          ]
-        }
-      ]
+            { text: "mail", url: "mailto:l3on.y2k@proton.me" },
+          ],
+        },
+      ],
     },
     {
       id: "projects",
@@ -69,24 +69,34 @@ const siteConfig = {
       title: "Projects",
       projects: [
         {
-          id: "canvas-project",
-          title: "are.na blocks canvas",
-          description: "A visual tool for exploring are.na blocks in a canvas interface. allows you to interact with are.na blocks in a more spatial and intuitive way.",
-          iframe: "https://abc.lok.computer",
-          actions: [
-            { text: "visit site", url: "https://abc.lok.computer" },
-            { text: "view repo", url: "https://github.com/l3ony2k/are.na-blocks-canvas" }
-          ]
-        },
-        {
           id: "computer-project",
           title: "lok.computer",
           description: "A mini desktop-like environment with modular apps including are.na browser, weather app, and more.",
           iframe: "https://lok.computer",
           actions: [
             { text: "visit site", url: "https://lok.computer" },
-            { text: "view repo", url: "https://github.com/l3ony2k/lok.computer" }
-          ]
+            { text: "view repo", url: "https://github.com/l3ony2k/lok.computer" },
+          ],
+        },
+        {
+          id: "canvas-project",
+          title: "are.na blocks canvas",
+          description: "A visual tool for exploring are.na blocks in a canvas interface. allows you to interact with are.na blocks in a more spatial and intuitive way.",
+          iframe: "https://abc.lok.computer",
+          actions: [
+            { text: "visit site", url: "https://abc.lok.computer" },
+            { text: "view repo", url: "https://github.com/l3ony2k/are.na-blocks-canvas" },
+          ],
+        },
+        {
+          id: "new-tab-extension",
+          title: "are.na blocks new tab",
+          description: "A minimalist extension that replace the new tab page with curated Are.na blocks using your favorite channels and custom settings.",
+          iframe: "https://abnt.lok.computer",
+          actions: [
+            { text: "visit site", url: "https://abnt.lok.computer" },
+            { text: "view repo", url: "https://github.com/l3ony2k/are.na-blocks-new-tab" },
+          ],
         },
         {
           id: "feed-project",
@@ -95,10 +105,10 @@ const siteConfig = {
           iframe: "https://journal.lok.computer",
           actions: [
             { text: "visit site", url: "https://journal.lok.computer" },
-            { text: "view repo", url: "https://github.com/l3ony2k/are.na-blocks-feed" }
-          ]
-        }
-      ]
+            { text: "view repo", url: "https://github.com/l3ony2k/are.na-blocks-feed" },
+          ],
+        },
+      ],
     },
     {
       id: "mail",
@@ -107,9 +117,9 @@ const siteConfig = {
       title: "Mail",
       iframe: {
         src: "https://letterbird.co/lok",
-        width: "100%"
+        width: "100%",
         // Height is now controlled by CSS
-      }
+      },
     },
     // {
     //   id: "kinopio",
@@ -129,10 +139,9 @@ const siteConfig = {
       title: "Blog",
       iframe: {
         src: "https://l3on.site/",
-        width: "100%"
+        width: "100%",
         // Height is now controlled by CSS
-      }
-    }
-
-  ]
+      },
+    },
+  ],
 };
