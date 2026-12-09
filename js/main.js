@@ -31,9 +31,3 @@ keepFresh(feeds, (data) => {
   updateLiveCards(el, data);
   relayoutSoon();
 });
-
-// Views and kudos in the About card.
-const tiny = document.createElement('script');
-tiny.src = site.tinylytics;
-tiny.defer = true;
-document.head.append(tiny);

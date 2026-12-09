@@ -141,9 +141,7 @@ export function renderCards(site, feeds) {
     card({
       id: 'about',
       title: 'About',
-      meta: '<span class="tinylytics_hits">0</span> views',
-      body: `${site.about.map((p) => `<p>${esc(p)}</p>`).join('')}
-        <p><button type="button" class="btn tinylytics_kudos">👋</button></p>`,
+      body: site.about.map((p) => `<p>${esc(p)}</p>`).join(''),
     }),
 
     ...site.projects.map((p) =>
@@ -153,7 +151,7 @@ export function renderCards(site, feeds) {
         cls: 'card--project',
         title: out(p.url, esc(p.title)),
         meta: out(p.repo, 'repo ↗', 'muted'),
-        body: `<img class="shot" src="${esc(p.image)}" alt="${esc(p.title)} screenshot" width="640" height="400" draggable="false">
+        body: `<img class="shot" src="${esc(p.image)}" alt="${esc(p.title)} screenshot" width="600" height="600" draggable="false">
           <p class="muted small">${esc(p.description)}</p>`,
       }),
     ),

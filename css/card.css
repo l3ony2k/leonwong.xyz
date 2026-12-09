@@ -117,10 +117,12 @@
   }
 }
 
-/* --- quote: two cells of leading per line, so the serif can breathe --- */
+/* --- quote: lines of one quote sit close (1.5 cells, 30px), and the
+   attribution keeps a half cell of air, so the leading inside the quote
+   stays smaller than the gap to the next piece of information. --- */
 
 .card--quote .card-body {
-  gap: 0;
+  gap: var(--half);
 }
 
 .card--quote blockquote {
@@ -128,31 +130,13 @@
   font-family: var(--serif);
   font-style: italic;
   font-size: 24px;
-  line-height: calc(var(--grid) * 2);
+  line-height: calc(var(--grid) * 1.5);
 }
 
 /* --- status and about --- */
 
 .status-text {
   font-size: 15px;
-}
-
-.card .btn {
-  display: inline-block;
-  height: var(--grid);
-  padding: 0 8px;
-  line-height: calc(var(--grid) - 2px);
-  vertical-align: top;
-}
-
-/* Tinylytics kudos button: match the other buttons. */
-button.tinylytics_kudos {
-  border-radius: 0 !important;
-  font-family: var(--font);
-}
-
-button.tinylytics_kudos.did_select {
-  background: var(--button-hover);
 }
 
 /* --- projects: screenshot, then a description in half-cell padding --- */
@@ -166,18 +150,12 @@ button.tinylytics_kudos.did_select {
 .shot {
   display: block;
   width: 100%;
-  height: calc(var(--grid) * 9);
-  /* On wide stacked cards (big phones), keep about the same shape, still in whole cells. */
-  height: max(calc(var(--grid) * 9), round(down, 56cqi, var(--grid)));
-  object-fit: cover;
-  object-position: top;
+  /* The whole square screenshot, never cropped. A 15-cell card makes it 15 cells
+     tall; on other widths the desk rounds the card up to whole cells. */
+  height: auto;
+  aspect-ratio: 1;
   border-bottom: 1px solid var(--line-soft);
   image-rendering: pixelated;
-}
-
-/* The dithered screenshots are black on white; flip them for the dark theme. */
-[data-scheme="dark"] .shot {
-  filter: invert(0.88);
 }
 
 .card--project .card-body p {

@@ -93,6 +93,4 @@ export const site = {
     journal: 'https://journal.lok.computer',
     music: 'https://listenbrainz.org/user/lok/',
   },
-
-  tinylytics: 'https://tinylytics.app/embed/SsEsEjyyoeL_2FbCdwC5.js?kudos&hits&countries',
 };

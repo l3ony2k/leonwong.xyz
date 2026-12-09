@@ -26,11 +26,11 @@ export const LAYOUTS = [
   {
     id: 'wide',
     min: 1440,
-    size: [72, 45],
+    size: [72, 54],
     at: {
-      name: [4, 3], theme: [16, 4], quote: [15, 7], status: [56, 3], about: [5, 16],
-      'lok-computer': [24, 17], 'blocks-canvas': [34, 3], 'blocks-new-tab': [40, 21], 'blocks-feed': [55, 22],
-      writing: [35, 35], journal: [19, 32], elsewhere: [49, 10], letter: [56, 38], music: [4, 31],
+      name: [4, 3], theme: [16, 4], quote: [4, 8], about: [25, 3], status: [45, 3], elsewhere: [47, 9],
+      'lok-computer': [4, 19], 'blocks-canvas': [20, 20], 'blocks-new-tab': [36, 19], 'blocks-feed': [52, 21],
+      music: [4, 42], journal: [20, 43], writing: [36, 42], letter: [56, 44],
     },
     z: {
       name: 3, theme: 3, quote: 4, status: 2, about: 2,
@@ -41,11 +41,11 @@ export const LAYOUTS = [
   {
     id: 'medium',
     min: 1024,
-    size: [51, 51],
+    size: [51, 58],
     at: {
       name: [2, 2], theme: [14, 3], status: [36, 2], quote: [2, 6], about: [2, 15],
       'lok-computer': [23, 8], 'blocks-canvas': [25, 10], 'blocks-new-tab': [27, 12], 'blocks-feed': [29, 14],
-      writing: [17, 30], journal: [2, 29], letter: [2, 41], elsewhere: [17, 40], music: [35, 29],
+      journal: [2, 29], letter: [2, 41], writing: [17, 37], music: [35, 37], elsewhere: [17, 48],
     },
     z: {
       name: 3, theme: 3, status: 2, quote: 4, about: 2,
@@ -56,11 +56,11 @@ export const LAYOUTS = [
   {
     id: 'tablet',
     min: 760,
-    size: [38, 57],
+    size: [38, 66],
     at: {
       name: [1, 2], theme: [12, 3], status: [24, 2], quote: [1, 6], about: [20, 8],
       'lok-computer': [1, 16], 'blocks-canvas': [3, 18], 'blocks-new-tab': [5, 20], 'blocks-feed': [7, 22],
-      writing: [17, 47], elsewhere: [1, 37], journal: [22, 22], letter: [2, 47], music: [22, 34],
+      journal: [23, 22], music: [23, 34], elsewhere: [1, 45], writing: [1, 56], letter: [21, 57],
     },
     z: {
       name: 3, theme: 3, status: 2, quote: 3, about: 4,
