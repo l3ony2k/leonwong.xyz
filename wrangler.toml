@@ -3,6 +3,10 @@ main = "worker/index.js"
 compatibility_date = "2025-08-15"
 # Enable preview URLs
 preview_urls = true
+workers_dev = true
+
+# The site's domain, attached as a Workers Custom Domain (DNS record and certificate are managed by Cloudflare).
+routes = [{ pattern = "leonwong.xyz", custom_domain = true }]
 
 # Static assets configuration for Workers
 [assets]
