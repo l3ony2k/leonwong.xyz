@@ -23,49 +23,51 @@ export const WIDTH = {
 };
 
 export const LAYOUTS = [
+  // Wide and medium fit a window about 780px tall, so the default view doesn't
+  // scroll on a laptop. The four projects are a cascade with lok.computer in front.
   {
     id: 'wide',
     min: 1440,
-    size: [72, 54],
+    size: [72, 38],
     at: {
-      name: [4, 3], theme: [16, 4], quote: [4, 8], about: [25, 3], status: [45, 3], elsewhere: [47, 9],
-      'lok-computer': [4, 19], 'blocks-canvas': [20, 20], 'blocks-new-tab': [36, 19], 'blocks-feed': [52, 21],
-      music: [4, 42], journal: [20, 43], writing: [36, 42], letter: [56, 44],
+      name: [1, 1], theme: [61, 34], quote: [0, 5], about: [1, 13], music: [1, 25],
+      'lok-computer': [36, 10], 'blocks-canvas': [29, 7], 'blocks-new-tab': [23, 4], 'blocks-feed': [20, 1],
+      status: [58, 1], elsewhere: [50, 7], journal: [56, 17], writing: [17, 29], letter: [38, 32],
     },
     z: {
-      name: 3, theme: 3, quote: 4, status: 2, about: 2,
-      'lok-computer': 5, 'blocks-canvas': 3, 'blocks-new-tab': 4, 'blocks-feed': 6,
-      writing: 6, journal: 8, elsewhere: 7, letter: 3, music: 4,
+      name: 1, status: 2, journal: 3, theme: 4, quote: 5, about: 6, writing: 7, music: 8,
+      'blocks-feed': 9, 'blocks-new-tab': 10, letter: 11, 'blocks-canvas': 12, 'lok-computer': 13, elsewhere: 14,
     },
   },
   {
     id: 'medium',
-    min: 1024,
-    size: [51, 58],
+    min: 1140,
+    size: [57, 38],
     at: {
-      name: [2, 2], theme: [14, 3], status: [36, 2], quote: [2, 6], about: [2, 15],
-      'lok-computer': [23, 8], 'blocks-canvas': [25, 10], 'blocks-new-tab': [27, 12], 'blocks-feed': [29, 14],
-      journal: [2, 29], letter: [2, 41], writing: [17, 37], music: [35, 37], elsewhere: [17, 48],
+      name: [6, 0], theme: [47, 34], quote: [0, 4], about: [1, 12], music: [2, 24],
+      'lok-computer': [23, 7], 'blocks-canvas': [22, 5], 'blocks-new-tab': [21, 3], 'blocks-feed': [20, 1],
+      status: [40, 0], letter: [43, 6], journal: [42, 12], writing: [16, 29], elsewhere: [35, 24],
     },
     z: {
-      name: 3, theme: 3, status: 2, quote: 4, about: 2,
-      'lok-computer': 3, 'blocks-canvas': 4, 'blocks-new-tab': 5, 'blocks-feed': 6,
-      writing: 7, journal: 6, letter: 8, elsewhere: 5, music: 6,
+      quote: 1, music: 2, status: 3, journal: 4, letter: 5, theme: 6,
+      'blocks-feed': 7, 'blocks-new-tab': 8, 'blocks-canvas': 9, 'lok-computer': 10,
+      elsewhere: 11, writing: 12, about: 13, name: 14,
     },
   },
+  // Tablets and narrow windows: taller than a screen, so this one scrolls.
   {
     id: 'tablet',
     min: 760,
-    size: [38, 66],
+    size: [38, 59],
     at: {
-      name: [1, 2], theme: [12, 3], status: [24, 2], quote: [1, 6], about: [20, 8],
-      'lok-computer': [1, 16], 'blocks-canvas': [3, 18], 'blocks-new-tab': [5, 20], 'blocks-feed': [7, 22],
-      journal: [23, 22], music: [23, 34], elsewhere: [1, 45], writing: [1, 56], letter: [21, 57],
+      name: [2, 1], theme: [14, 1], status: [25, 1], quote: [2, 5], about: [19, 7],
+      'lok-computer': [6, 27], 'blocks-canvas': [4, 23], 'blocks-new-tab': [2, 18], 'blocks-feed': [0, 13],
+      journal: [22, 28], writing: [20, 19], music: [23, 40], elsewhere: [0, 49], letter: [22, 53],
     },
     z: {
-      name: 3, theme: 3, status: 2, quote: 3, about: 4,
-      'lok-computer': 3, 'blocks-canvas': 4, 'blocks-new-tab': 5, 'blocks-feed': 6,
-      writing: 7, elsewhere: 4, journal: 6, letter: 8, music: 5,
+      elsewhere: 1, quote: 2, about: 3, name: 4, theme: 5, status: 6,
+      'blocks-feed': 7, 'blocks-new-tab': 8, 'blocks-canvas': 9, 'lok-computer': 10,
+      writing: 11, journal: 12, music: 13, letter: 14,
     },
   },
   { id: 'column', min: 0 },

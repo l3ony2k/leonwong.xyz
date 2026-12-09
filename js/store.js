@@ -1,7 +1,7 @@
 // Remembers where a visitor left the cards: one entry per layout,
 // { cardId: [column, row, z] }. Bump the version if layouts change shape.
 
-const PREFIX = 'leonwong.desk.v2.';
+const PREFIX = 'leonwong.desk.v7.';
 
 export const store = {
   load(layoutId) {
