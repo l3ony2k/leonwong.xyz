@@ -1,0 +1,122 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  a:hover {
+    color: var(--link);
+    text-decoration: underline;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Nothing here is meant to be dragged out of the page (see drag.js). */
+img,
+a,
+video {
+  -webkit-user-drag: none;
+}
+
+/* While a card is being dragged, nothing gets text-selected along the way. */
+html[data-dragging],
+html[data-dragging] * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  cursor: grabbing !important;
+}
+
+/* Background: the grainy video, blurred, with a wash of the page color over it. */
+.backdrop {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.backdrop,
+.backdrop video,
+.backdrop::after {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+.backdrop video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.backdrop::after {
+  content: "";
+  background: var(--overlay);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 12px;
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.btn {
+  padding: 2px 8px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--button);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color var(--fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--button-hover);
+  }
+}
+
+.noscript {
+  max-width: 560px;
+  margin: 40px auto;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  line-height: 1.6;
+}

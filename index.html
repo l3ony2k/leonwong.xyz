@@ -1,98 +1,84 @@
 <!doctype html>
 <html lang="en" data-theme="system">
-    <head>
-        <!-- Basic Meta Tags -->
-        <meta charset="UTF-8" />
-        <meta name="description" content="Welcome to my little corner of the internet! Check out my blog and social platforms." />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leon Wong</title>
+    <meta name="description" content="Welcome to my little corner of the internet! Check out my blog and social platforms." />
 
-        <!-- Sets the status bar style to transparent -->
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <!-- Theme before first paint; theme.js takes over after. -->
+    <script>
+      (function () {
+        var t = 'system';
+        try { t = localStorage.getItem('theme') || 'system'; } catch (e) {}
+        var dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = t;
+        document.documentElement.dataset.scheme = dark ? 'dark' : 'light';
+      })();
+    </script>
 
-        <!-- Open Graph Meta Tags -->
-        <meta property="og:title" content="Leon Wong" />
-        <meta property="og:description" content="Welcome to my little corner of the internet! Check out my blog and social platforms." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="." />
-        <meta property="og:image" content="assets/og-image.png" />
-        <meta property="og:site_name" content="Leon Wong" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-        <!-- Twitter Card Meta Tags -->
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Leon Wong" />
-        <meta name="twitter:description" content="Welcome to my little corner of the internet! Check out my blog and social platforms." />
-        <meta name="twitter:image" content="assets/og-image.png" />
+    <meta property="og:title" content="Leon Wong" />
+    <meta property="og:description" content="Welcome to my little corner of the internet! Check out my blog and social platforms." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://leonwong.xyz/" />
+    <meta property="og:image" content="https://leonwong.xyz/assets/og-image.png" />
+    <meta property="og:site_name" content="Leon Wong" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Leon Wong" />
+    <meta name="twitter:description" content="Welcome to my little corner of the internet! Check out my blog and social platforms." />
+    <meta name="twitter:image" content="https://leonwong.xyz/assets/og-image.png" />
+    <link rel="canonical" href="https://leonwong.xyz/" />
 
-        <!-- favicon -->
-        <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
-        <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png" />
-        <link rel="manifest" href="site.webmanifest" />
-        <link rel="mask-icon" href="assets/icons/safari-pinned-tab.svg" color="#282828" />
-        <meta name="msapplication-TileColor" content="#282828" />
-        <meta name="theme-color" content="#F0F0F0" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#1A1A1A" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="mask-icon" href="assets/icons/safari-pinned-tab.svg" color="#282828" />
+    <meta name="msapplication-TileColor" content="#282828" />
+    <meta name="theme-color" content="#F0F0F0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
 
-        <link rel="me" href="https://rex.cat/@lok" />
-        <link rel="me" href="https://github.com/l3ony2k" />
-        <link rel="me" href="https://x.com/l3on_y2k" />
-        <link rel="me" href="https://instagram.com/l3on_y2k" />
-        <link rel="me" href="mailto:l3on@duck.com" />
+    <link rel="me" href="https://rex.cat/@lok" />
+    <link rel="me" href="https://github.com/l3ony2k" />
+    <link rel="me" href="https://x.com/l3on_y2k" />
+    <link rel="me" href="https://instagram.com/l3on_y2k" />
+    <link rel="me" href="mailto:l3on@duck.com" />
 
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Leon Wong</title>
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/card.css" />
+    <link rel="stylesheet" href="css/desk.css" />
+    <link rel="modulepreload" href="js/config.js" />
+    <link rel="modulepreload" href="js/cards.js" />
+    <link rel="modulepreload" href="js/desk.js" />
+    <script type="module" src="js/main.js"></script>
+  </head>
 
-        <link rel="stylesheet" href="css/style.css" />
-    </head>
+  <body>
+    <div class="backdrop" aria-hidden="true">
+      <video autoplay loop muted playsinline disablepictureinpicture disableremoteplayback draggable="false" tabindex="-1" poster="images/poster_frame.jpg">
+        <source src="videos/output_720p_1.5x_grain_cq32.mp4" type="video/mp4; codecs=hvc1" />
+        <source src="videos/output_720p_1.5x_grain_nvenc_h264.mp4" type="video/mp4" />
+      </video>
+    </div>
 
-    <body>
-        <video id="background-video" autoplay loop muted playsinline poster="images/poster_frame.jpg">
-            <!-- Preferred: H.265/HEVC -->
-            <source src="videos/output_720p_1.5x_grain_cq32.mp4" type="video/mp4; codecs=hvc1" />
+    <main id="desk" class="desk" aria-label="Leon Wong"></main>
 
-            <!-- Fallback: H.264/AVC -->
-            <source src="videos/output_720p_1.5x_grain_nvenc_h264.mp4" type="video/mp4" />
+    <noscript>
+      <div class="noscript">
+        <p><strong>leonwong.xyz</strong> lays its cards out with JavaScript.</p>
+        <p>
+          Meanwhile: <a href="https://l3on.site/">blog</a> · <a href="https://journal.lok.computer">journal</a> ·
+          <a href="https://lok.computer">lok.computer</a> · <a href="https://github.com/l3ony2k">github</a> ·
+          <a href="https://letterbird.co/lok">write me a letter</a>
+        </p>
+      </div>
+    </noscript>
 
-            <!-- Fallback text if video tag is not supported -->
-            Your browser does not support the video tag.
-        </video>
-
-        <!-- The overlay element -->
-        <div class="video-overlay"></div>
-
-        <!-- Header with profile and theme toggle -->
-        <div id="header" class="header">
-            <div class="profile-section">
-                <span class="profile-name">leonw.ong</span>
-            </div>
-            <div class="header-controls">
-                <button id="theme-toggle" class="header-btn">system</button>
-            </div>
-        </div>
-
-        <!-- Main Layout Container -->
-        <div id="layout-container"></div>
-
-        <!-- Mobile Layout -->
-        <div id="mobile-layout" class="mobile-layout">
-            <div class="mobile-tab-switcher">
-                <button class="mobile-tab active" data-panel="about">About</button>
-                <button class="mobile-tab" data-panel="social">Social</button>
-                <button class="mobile-tab" data-panel="projects">Projects</button>
-                <button class="mobile-tab" data-panel="blog">Blog</button>
-                <button class="mobile-tab" data-panel="mail">Mail</button>
-            </div>
-            <div class="mobile-panel-container">
-                <div id="mobile-about" class="mobile-panel active"></div>
-                <div id="mobile-social" class="mobile-panel"></div>
-                <div id="mobile-projects" class="mobile-panel"></div>
-                <div id="mobile-blog" class="mobile-panel"></div>
-                <div id="mobile-mail" class="mobile-panel"></div>
-            </div>
-        </div>
-
-        <!-- Load configuration first, then main JS -->
-        <script src="js/config.js"></script>
-        <script src="js/main.js"></script>
-    </body>
+    <!-- The Worker writes the latest feeds in here on every visit to "/". -->
+    <script id="feeds-data" type="application/json"></script>
+  </body>
 </html>

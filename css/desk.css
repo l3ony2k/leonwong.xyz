@@ -1,0 +1,106 @@
+/* The desk: dots, and the two ways of laying cards on it.
+   .is-free   cards placed by desk.js, draggable (760px and wider)
+   .is-column cards stacked in reading order (phones) */
+
+.desk {
+  position: relative;
+  min-height: 100vh;
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.2px);
+  background-size: var(--grid) var(--grid);
+  background-position: calc(var(--grid) / -2) calc(var(--grid) / -2);
+}
+
+/* Until desk.js has placed the cards, don't show them piled up. */
+.desk:not(.is-ready) .card {
+  visibility: hidden;
+}
+
+/* --- free --- */
+
+.desk.is-free .card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+  transition:
+    transform var(--snap) var(--ease-snap),
+    box-shadow var(--fast) var(--ease-out),
+    outline-color var(--fast) var(--ease-out);
+}
+
+.desk.is-free .card a,
+.desk.is-free .card button {
+  cursor: pointer;
+}
+
+.desk.is-free .card img {
+  pointer-events: none;
+}
+
+.desk.is-free .card.is-dragging {
+  cursor: grabbing;
+  outline-color: var(--lift);
+  box-shadow: 6px 6px 0 var(--lift-shadow);
+  transition: none;
+}
+
+.desk.no-anim .card {
+  transition: none;
+}
+
+.desk-ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 1px dashed var(--link);
+  pointer-events: none;
+}
+
+.desk-ghost span {
+  position: absolute;
+  top: -22px;
+  left: -1px;
+  font-size: 11px;
+  color: var(--link);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- column --- */
+
+.desk.is-column {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: flex-end;
+  gap: var(--grid);
+  padding: var(--grid);
+  /* Make the column a whole number of cells wide, so right edges land on dots too. */
+  padding-right: calc(100% - var(--grid) - round(down, 100% - 2 * var(--grid), var(--grid)));
+}
+
+.desk.is-column .card {
+  flex: 1 1 100%;
+}
+
+.desk.is-column .card--name {
+  flex: 0 0 calc(var(--grid) * 9);
+}
+
+.desk.is-column .card--name h1 {
+  font-size: 18px;
+}
+
+.desk.is-column .card--theme {
+  flex: 1 1 120px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desk .card {
+    transition: none !important;
+  }
+}

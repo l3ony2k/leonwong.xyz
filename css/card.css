@@ -1,0 +1,514 @@
+/* One card style for every card. Variants only change what's inside.
+
+   Everything sits on the 20px grid (--grid), inside the cards too:
+   - every line of text is 20px tall, so text blocks are whole cells;
+   - fixed parts (headers, table rows, buttons, images) are whole cells tall;
+   - padding is a whole cell, or half a cell on both sides of something (10 + 10).
+   So a card's natural height is already a multiple of 20, and every rule inside
+   it (under the header, between table rows) lands on a row of dots.
+   The frame is an outline and inner rules sit inside their box's height
+   (border-box), so no 1px border pushes anything off the grid. */
+
+.card {
+  --pad: var(--grid);
+  --half: calc(var(--grid) / 2);
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--card);
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: var(--grid);
+}
+
+.card-hd {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  height: calc(var(--grid) * 2);
+  padding: 0 var(--pad);
+  font-size: 13px;
+  background: var(--card-head);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.card-hd h2 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  white-space: nowrap;
+}
+
+.card-meta {
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--grid);
+  padding: var(--pad);
+  text-wrap: pretty;
+}
+
+.card-body p {
+  margin: 0;
+}
+
+/* --- name and theme: small cards without a header --- */
+
+.card--name .card-body {
+  height: calc(var(--grid) * 3);
+  justify-content: center;
+  padding: 0 var(--pad);
+}
+
+.card--name h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: calc(var(--grid) * 2);
+  white-space: nowrap;
+}
+
+.card--theme .card-body {
+  padding: 0;
+}
+
+.seg {
+  display: grid;
+  grid-template-columns: 4fr 3fr 3fr; /* 80 / 60 / 60 on the 200px card: the rules land on dots */
+  height: calc(var(--grid) * 2);
+}
+
+.seg button {
+  padding: 0;
+  font: inherit;
+  font-size: 12px;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line-soft);
+  cursor: pointer;
+  transition: background-color var(--fast) var(--ease-out);
+}
+
+.seg button:last-child {
+  border-right: 0;
+}
+
+.seg button[aria-pressed="true"] {
+  font-weight: 600;
+  color: var(--text);
+  background: var(--button);
+}
+
+@media (hover: hover) {
+  .seg button:hover {
+    background: var(--card-head);
+  }
+}
+
+/* --- quote: two cells of leading per line, so the serif can breathe --- */
+
+.card--quote .card-body {
+  gap: 0;
+}
+
+.card--quote blockquote {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 24px;
+  line-height: calc(var(--grid) * 2);
+}
+
+/* --- status and about --- */
+
+.status-text {
+  font-size: 15px;
+}
+
+.card .btn {
+  display: inline-block;
+  height: var(--grid);
+  padding: 0 8px;
+  line-height: calc(var(--grid) - 2px);
+  vertical-align: top;
+}
+
+/* Tinylytics kudos button: match the other buttons. */
+button.tinylytics_kudos {
+  border-radius: 0 !important;
+  font-family: var(--font);
+}
+
+button.tinylytics_kudos.did_select {
+  background: var(--button-hover);
+}
+
+/* --- projects: screenshot, then a description in half-cell padding --- */
+
+.card--project .card-body {
+  padding: 0;
+  gap: 0;
+  container-type: inline-size;
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  height: calc(var(--grid) * 9);
+  /* On wide stacked cards (big phones), keep about the same shape, still in whole cells. */
+  height: max(calc(var(--grid) * 9), round(down, 56cqi, var(--grid)));
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 1px solid var(--line-soft);
+  image-rendering: pixelated;
+}
+
+/* The dithered screenshots are black on white; flip them for the dark theme. */
+[data-scheme="dark"] .shot {
+  filter: invert(0.88);
+}
+
+.card--project .card-body p {
+  padding: var(--half) var(--pad);
+  font-size: 12px;
+}
+
+/* --- letter: two ways to write, side by side (same control as the theme card) --- */
+
+.card--letter .card-body {
+  padding: 0;
+}
+
+.seg--links {
+  grid-template-columns: 1fr 1fr; /* 140 / 140 on the 280px card */
+}
+
+.seg--links a {
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  border-right: 1px solid var(--line-soft);
+  transition: background-color var(--fast) var(--ease-out);
+}
+
+.seg--links a:last-child {
+  border-right: 0;
+}
+
+@media (hover: hover) {
+  .seg--links a:hover {
+    background: var(--card-head);
+  }
+}
+
+/* --- lists of rows: Writing and the older Journal entries. One cell per row. --- */
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.rows a {
+  display: flex;
+  gap: 12px;
+  height: var(--grid);
+  min-width: 0;
+}
+
+.rows a > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.rows .date {
+  flex: 0 0 48px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- journal: the latest entry, then two older ones under a rule --- */
+
+.card--journal .card-body {
+  padding: 0;
+  gap: 0;
+}
+
+.card--journal .card-body > p {
+  padding: var(--pad);
+}
+
+.journal-latest {
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad);
+}
+
+.journal-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  height: var(--grid);
+  font-weight: 600;
+}
+
+.journal-title .muted {
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.journal-latest .clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  max-height: calc(var(--grid) * 3);
+  overflow: hidden;
+  font-size: 12px;
+}
+
+.thumb {
+  display: block;
+  width: 100%;
+  height: calc(var(--grid) * 6);
+  object-fit: cover;
+  border: 1px solid var(--line-soft);
+  filter: grayscale(1) contrast(1.2);
+}
+
+/* The rule sits inside the top half-cell, so the rows stay on the grid. */
+.journal-more {
+  padding: calc(var(--half) - 1px) var(--pad) var(--half);
+  border-top: 1px solid var(--line-soft);
+  font-size: 12px;
+}
+
+.journal-more .date {
+  flex-basis: 24px;
+  font-size: 12px;
+}
+
+/* --- Elsewhere: a directory, one account per row, grouped by handle --- */
+
+.card--elsewhere .card-body {
+  padding: 0;
+  gap: 0;
+  container-type: inline-size;
+}
+
+.dir {
+  display: flex;
+}
+
+.dir-group {
+  flex: 1 1 0;
+  min-width: 0;
+  border-right: 1px solid var(--line-soft);
+}
+
+.dir-group:last-child {
+  border-right: 0;
+}
+
+.dir-group h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  height: var(--grid);
+  margin: 0;
+  padding: 0 var(--half);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: calc(var(--grid) - 1px);
+  background: var(--card-head);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.dir-n {
+  font-weight: 400;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dir-group ul {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows), var(--grid));
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dir-group li {
+  min-width: 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+/* Inner column rule, between the two columns of one handle. */
+.dir-group li:nth-child(n + 7) {
+  border-left: 1px solid var(--line-soft);
+}
+
+/* The last row's rule would double the card's frame. */
+.dir-group li:nth-child(6n) {
+  border-bottom: 0;
+}
+
+.dir-group a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  padding: 0 var(--half);
+  font-size: 12px;
+  white-space: nowrap;
+  transition: background-color var(--fast) var(--ease-out);
+}
+
+.dir-group a > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dir-go {
+  color: var(--link);
+  opacity: 0;
+  transition: opacity var(--fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .dir-group a:hover {
+    text-decoration: none;
+    background: var(--card-head);
+  }
+
+  .dir-group a:hover .dir-go {
+    opacity: 1;
+  }
+}
+
+.dir-group a:focus-visible .dir-go {
+  opacity: 1;
+}
+
+/* Too narrow for three columns (phones): each handle gets one column. */
+@container (width < 400px) {
+  .dir-group {
+    flex-grow: 1 !important;
+  }
+
+  .dir-group ul {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: var(--grid);
+    grid-auto-flow: row;
+  }
+
+  .dir-group li:nth-child(n + 7) {
+    border-left: 0;
+  }
+
+  .dir-group li:nth-child(6n) {
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .dir-group li:last-child {
+    border-bottom: 0;
+  }
+}
+
+/* --- music: the latest track with its cover, then three earlier ones ---
+   Cover is three cells square, next to three one-cell lines of text. */
+
+.card--music .card-body {
+  padding: 0;
+  gap: 0;
+}
+
+.card--music .card-body > p {
+  padding: var(--pad);
+}
+
+.music-latest {
+  display: flex;
+  gap: 12px;
+  padding: var(--pad);
+}
+
+.cover {
+  flex: 0 0 auto;
+  width: calc(var(--grid) * 3);
+  height: calc(var(--grid) * 3);
+  object-fit: cover;
+  background: var(--card-head);
+  outline: 1px solid var(--line-soft);
+  outline-offset: -1px;
+  filter: grayscale(1) contrast(1.15);
+  transition: filter var(--fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .music-latest:hover .cover {
+    filter: none;
+  }
+
+  .music-latest:hover {
+    text-decoration: none;
+  }
+
+  .music-latest:hover strong {
+    color: var(--link);
+    text-decoration: underline;
+  }
+}
+
+.music-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.music-text strong {
+  font-weight: 600;
+}
+
+.one-line {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.music-more {
+  padding: calc(var(--half) - 1px) var(--pad) var(--half);
+  border-top: 1px solid var(--line-soft);
+  font-size: 12px;
+}
+
+.music-more .date {
+  flex-basis: 24px;
+  font-size: 12px;
+}
+
+.playing {
+  color: var(--link);
+}

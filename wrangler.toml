@@ -1,22 +1,24 @@
-name = "leonw-ong"
+name = "leonwong-xyz"
+main = "worker/index.js"
 compatibility_date = "2025-08-15"
+# Enable preview URLs
+preview_urls = true
 
 # Static assets configuration for Workers
 [assets]
 directory = "."
+binding = "ASSETS"
 not_found_handling = "single-page-application"
+# Only these run the Worker first: the home page (to write the latest feeds
+# into it) and the feeds API (which the single-page fallback would otherwise
+# answer with index.html). Everything else is a plain static file, which is
+# free and not counted against Worker requests.
+run_worker_first = ["/", "/api/*"]
 
-# Enable preview URLs
-preview_urls = true
-
-# Optional: Configure custom domain
-# routes = [
-#   { pattern = "leonw.ong", custom_domain = true }
-# ]
 
 # Environment variables (if needed)
 [env.production.vars]
 ENVIRONMENT = "production"
 
 [env.staging.vars]
-ENVIRONMENT = "staging" 
+ENVIRONMENT = "staging"

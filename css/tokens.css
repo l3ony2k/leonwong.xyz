@@ -1,0 +1,40 @@
+/* Design tokens. Each color is written once, as light-dark(light, dark);
+   the theme card only switches color-scheme on <html>. */
+
+:root {
+  color-scheme: light dark;
+
+  --grid: 20px;
+
+  --font: ui-monospace, Menlo, Monaco, "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", "Oxygen Mono",
+    "Ubuntu Mono", "Source Code Pro", "Fira Mono", "Droid Sans Mono", Consolas, "Courier New", monospace;
+  --serif: "Times New Roman", Times, serif;
+
+  --bg: light-dark(#f0f0f0, #111);
+  --card: light-dark(#fff, #1a1a1a);
+  --card-head: light-dark(#f0f0f0, #222);
+  --line: light-dark(#333, #555);
+  --line-soft: light-dark(#333, #444);
+  --text: light-dark(#333, #f0f0f0);
+  --muted: light-dark(#666, #aaa);
+  --button: light-dark(#ddd, #333);
+  --button-hover: light-dark(#ccc, #444);
+  --link: light-dark(#0077cc, #66b3ff);
+  --overlay: light-dark(rgb(240 240 240 / 0.5), rgb(0 0 0 / 0.35));
+  --dot: light-dark(#333, #666);
+  --lift: light-dark(#111, #888);
+  --lift-shadow: rgb(0 0 0 / 0.45);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.34, 1.56, 0.64, 1); /* a small overshoot when a card lands */
+  --fast: 140ms;
+  --snap: 260ms;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

@@ -9,3 +9,4 @@ README.md
 wrangler.toml
 .assetsignore
 package.json
+worker/
