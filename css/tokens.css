@@ -20,6 +20,7 @@
   --button: light-dark(#ddd, #333);
   --button-hover: light-dark(#ccc, #444);
   --link: light-dark(#0077cc, #66b3ff);
+  --accent: light-dark(#000, #fff); /* the drag outline and its x, y label */
   --overlay: light-dark(rgb(240 240 240 / 0.5), rgb(0 0 0 / 0.35));
   --dot: light-dark(#333, #666);
   --lift: light-dark(#111, #888);

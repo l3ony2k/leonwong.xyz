@@ -130,7 +130,7 @@ export function createDesk(el, store) {
       ghost.style.height = `${card.offsetHeight}px`;
       ghost.style.transform = `translate(${x}px, ${y}px)`;
       ghost.style.zIndex = card.style.zIndex;
-      ghost.firstChild.textContent = `x ${(x - origin[0]) / g} · y ${(y - origin[1]) / g}`;
+      ghost.firstChild.textContent = `x ${(x - origin[0]) / g}, y ${(y - origin[1]) / g}`;
     },
 
     hideGhost() {
