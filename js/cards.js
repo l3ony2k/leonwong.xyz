@@ -150,7 +150,7 @@ export function renderCards(site, feeds) {
         kind: 'project',
         cls: 'card--project',
         title: out(p.url, esc(p.title)),
-        meta: out(p.repo, 'repo ↗', 'muted'),
+        meta: p.repo ? out(p.repo, 'repo ↗', 'muted') : '',
         body: `<img class="shot" src="${esc(p.image)}" alt="${esc(p.title)} screenshot" width="600" height="600" draggable="false">
           <p class="muted small">${esc(p.description)}</p>`,
       }),

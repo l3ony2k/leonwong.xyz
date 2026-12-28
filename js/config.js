@@ -17,6 +17,14 @@ export const site = {
 
   projects: [
     {
+      id: 'exst',
+      title: 'ex.st',
+      description: 'My posts, songs, movies and half-formed thoughts from around the web, on one timeline.',
+      url: 'https://ex.st',
+      repo: 'https://github.com/l3ony2k/exst',
+      image: 'images/projects/exst.png',
+    },
+    {
       id: 'lok-computer',
       title: 'lok.computer',
       description: 'A mini desktop with modular apps: an are.na browser, weather and more.',
@@ -84,7 +92,7 @@ export const site = {
   // Two ways to write: letterbird (the anonymous form, first choice) or email.
   // The address is stored in two parts and only joined when someone points at
   // or clicks the link (see mail.js), so it never appears whole in the page.
-  letter: { letterbird: 'https://letterbird.co/lok', email: ['lok.96', 'pm.me'] },
+  letter: { letterbird: 'https://letterbird.co/lok', email: ['leon', 'leonwong.xyz'] },
 
   // Human-facing pages for the live cards. The feeds themselves are fetched by the Worker.
   pages: {
