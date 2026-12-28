@@ -13,7 +13,7 @@ export const WIDTH = {
   theme: 10,
   quote: 19,
   status: 13,
-  about: 18,
+  about: 19,
   project: 15,
   writing: 18,
   journal: 15,
@@ -30,7 +30,7 @@ export const LAYOUTS = [
     min: 1440,
     size: [72, 38],
     at: {
-      name: [1, 1], theme: [61, 34], quote: [0, 5], about: [1, 13], music: [1, 25],
+      name: [1, 1], theme: [61, 34], quote: [0, 5], about: [0, 13], music: [1, 26],
       exst: [36, 9], 'lok-computer': [32, 7], 'blocks-canvas': [28, 5], 'blocks-new-tab': [24, 3], 'blocks-feed': [20, 1],
       status: [58, 1], elsewhere: [50, 7], journal: [56, 17], writing: [17, 29], letter: [38, 32],
     },
@@ -44,7 +44,7 @@ export const LAYOUTS = [
     min: 1140,
     size: [57, 38],
     at: {
-      name: [6, 0], theme: [47, 26], quote: [0, 4], about: [1, 12], music: [2, 24],
+      name: [6, 0], theme: [47, 26], quote: [0, 4], about: [0, 12], music: [2, 25],
       exst: [24, 8], 'lok-computer': [23, 6], 'blocks-canvas': [22, 4], 'blocks-new-tab': [21, 2], 'blocks-feed': [20, 0],
       status: [40, 0], letter: [43, 6], journal: [42, 12], writing: [16, 29], elsewhere: [36, 29],
     },
@@ -62,7 +62,7 @@ export const LAYOUTS = [
     at: {
       name: [2, 1], theme: [14, 1], status: [25, 1], quote: [2, 5], about: [19, 7],
       exst: [7, 32], 'lok-computer': [6, 27], 'blocks-canvas': [4, 23], 'blocks-new-tab': [2, 18], 'blocks-feed': [0, 13],
-      journal: [22, 28], writing: [20, 19], music: [23, 40], elsewhere: [0, 54], letter: [22, 53],
+      journal: [22, 29], writing: [20, 20], music: [23, 41], elsewhere: [0, 54], letter: [22, 53],
     },
     z: {
       elsewhere: 1, quote: 2, about: 3, name: 4, theme: 5, status: 6,

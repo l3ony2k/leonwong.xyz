@@ -11,8 +11,8 @@ export const site = {
   },
 
   about: [
-    "Hello there, and welcome! I'm Leon / Lok, a curious soul who finds joy in exploring every corner of the web.",
-    "I'm not a designer or developer, I just love creating and tinkering digital / physical things.",
+    "hi, i'm lok (or leon). i love wandering around the web and tinkering with things, digital or physical.",
+    "along the way i've left bits of myself everywhere: posts, songs, movies, half-formed thoughts. i keep some of it here. feel free to poke around.",
   ],
 
   projects: [
