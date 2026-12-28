@@ -129,6 +129,12 @@
   line-height: calc(var(--grid) * 1.5);
 }
 
+/* Author on the left, source link on the right, like a card header. */
+.quote-by {
+  display: flex;
+  justify-content: space-between;
+}
+
 /* --- status and about --- */
 
 .status-text {

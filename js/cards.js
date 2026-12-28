@@ -131,7 +131,7 @@ export function renderCards(site, feeds) {
       id: 'quote',
       cls: 'card--quote',
       body: `<blockquote>“${esc(site.quote.text)}”</blockquote>
-        <p class="muted small">${esc(site.quote.author)} · ${out(site.quote.source, 'why ↗', 'muted')}</p>`,
+        <p class="muted small quote-by"><span>${esc(site.quote.author)}</span>${out(site.quote.source, 'why ↗', 'muted')}</p>`,
     }),
 
     live('status', out(site.pages.status, 'status.cafe ↗')),

@@ -60,7 +60,7 @@ export const LAYOUTS = [
     min: 760,
     size: [38, 66],
     at: {
-      name: [2, 1], theme: [14, 1], status: [25, 1], quote: [2, 5], about: [19, 7],
+      name: [2, 1], theme: [14, 1], status: [25, 1], quote: [0, 5], about: [19, 7],
       exst: [7, 32], 'lok-computer': [6, 27], 'blocks-canvas': [4, 23], 'blocks-new-tab': [2, 18], 'blocks-feed': [0, 13],
       journal: [22, 29], writing: [20, 20], music: [23, 41], elsewhere: [0, 54], letter: [22, 53],
     },
