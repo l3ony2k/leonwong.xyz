@@ -103,6 +103,7 @@ export function createDesk(el, store) {
       saved = next.at ? store.load(next.id) : {};
     }
     el.classList.add('no-anim'); // moving because the window changed, not because of a drop
+    el.dataset.layout = next.id;
     el.classList.toggle('is-free', Boolean(next.at));
     el.classList.toggle('is-column', !next.at);
     if (next.at) layoutFree();

@@ -95,8 +95,7 @@ export const LIVE = {
     const title = esc(latest.title || JOURNAL_TAG[latest.type] || latest.type);
     const thumb = latest.thumb ? `<img class="thumb" src="${href(latest.thumb)}" alt="" loading="lazy" draggable="false">` : '';
     const excerpt = latest.excerpt ? `<span class="clamp">${esc(latest.excerpt)}</span>` : '';
-    const more = rest
-      .slice(0, 2)
+    const more = rest // how many show depends on the layout, see .journal-more in card.css
       .map((i) => {
         const tag = JOURNAL_TAG[i.type] || esc(String(i.type).slice(0, 3));
         return `<li>${out(i.url, `<span class="muted date">${tag}</span><span class="ellipsis">${esc(i.title || i.excerpt)}</span>`)}</li>`;

@@ -224,7 +224,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* --- journal: the latest entry, then two older ones under a rule --- */
+/* --- journal: the latest entry, then up to seven older ones under a rule --- */
 
 .card--journal .card-body {
   padding: 0;
@@ -278,6 +278,13 @@
   padding: calc(var(--half) - 1px) var(--pad) var(--half);
   border-top: 1px solid var(--line-soft);
   font-size: 12px;
+}
+
+/* Seven rows fill the space on wide and tablet; medium has room for five, and
+   phones get four so the column stays short. */
+.desk[data-layout='medium'] .journal-more li:nth-child(n + 6),
+.desk[data-layout='column'] .journal-more li:nth-child(n + 5) {
+  display: none;
 }
 
 .journal-more .date {

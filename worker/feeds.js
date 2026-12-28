@@ -5,12 +5,12 @@
 const SOURCES = {
   status: 'https://status.cafe/users/lok.atom',
   blog: 'https://l3on.site/feed/',
-  journal: 'https://journal.lok.computer/latest.json?n=5',
+  journal: 'https://journal.lok.computer/latest.json?n=8',
   listens: 'https://api.listenbrainz.org/1/user/lok/listens?count=4',
   playing: 'https://api.listenbrainz.org/1/user/lok/playing-now',
 };
 
-const CACHE_KEY = 'https://leonwong.xyz/__cache/feeds/v3';
+const CACHE_KEY = 'https://leonwong.xyz/__cache/feeds/v4';
 const FRESH_MS = 5 * 60 * 1000; // after this, serve the cached copy and refresh in the background
 const KEEP_S = 7 * 24 * 60 * 60; // how long the edge keeps a copy at all
 const TIMEOUT_MS = 4000;
@@ -91,7 +91,7 @@ function parseBlog(xml) {
 function parseJournal(json) {
   return {
     total: json.total,
-    items: (json.items || []).slice(0, 3).map((item) => ({
+    items: (json.items || []).slice(0, 8).map((item) => ({
       type: item.type,
       title: item.title,
       excerpt: item.text || item.description || '',

@@ -46,7 +46,7 @@ export const LAYOUTS = [
     at: {
       name: [6, 0], theme: [47, 26], quote: [0, 4], about: [0, 12], music: [2, 25],
       exst: [24, 8], 'lok-computer': [23, 6], 'blocks-canvas': [22, 4], 'blocks-new-tab': [21, 2], 'blocks-feed': [20, 0],
-      status: [40, 0], letter: [43, 6], journal: [42, 12], writing: [16, 29], elsewhere: [36, 29],
+      status: [40, 0], letter: [43, 6], journal: [42, 11], writing: [16, 29], elsewhere: [36, 29],
     },
     z: {
       quote: 1, music: 2, status: 3, journal: 4, letter: 5, theme: 6,
@@ -62,7 +62,7 @@ export const LAYOUTS = [
     at: {
       name: [2, 1], theme: [14, 1], status: [25, 1], quote: [0, 5], about: [19, 7],
       exst: [7, 32], 'lok-computer': [6, 27], 'blocks-canvas': [4, 23], 'blocks-new-tab': [2, 18], 'blocks-feed': [0, 13],
-      journal: [22, 29], writing: [20, 20], music: [23, 41], elsewhere: [0, 54], letter: [22, 53],
+      journal: [22, 29], writing: [20, 20], music: [23, 46], elsewhere: [0, 54], letter: [22, 58],
     },
     z: {
       elsewhere: 1, quote: 2, about: 3, name: 4, theme: 5, status: 6,
