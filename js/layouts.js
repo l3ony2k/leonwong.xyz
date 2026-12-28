@@ -54,6 +54,23 @@ export const LAYOUTS = [
       elsewhere: 12, writing: 13, about: 14, name: 15,
     },
   },
+  // Square-ish windows around 1024px: everything fits a 1024 x 1024 window. The
+  // cascade runs down to the left, so the journal can sit over its lower right.
+  {
+    id: 'square',
+    min: 960,
+    size: [48, 48],
+    at: {
+      name: [1, 0], quote: [0, 4], about: [0, 12], music: [1, 25],
+      letter: [20, 0], status: [35, 0],
+      'blocks-feed': [33, 6], 'blocks-new-tab': [30, 8], 'blocks-canvas': [27, 10], 'lok-computer': [23, 12], exst: [19, 14],
+      journal: [33, 20], elsewhere: [0, 37], writing: [22, 37], theme: [38, 46],
+    },
+    z: {
+      name: 1, quote: 2, about: 3, music: 4, letter: 5, status: 6, elsewhere: 7, writing: 8, theme: 9,
+      'blocks-feed': 10, 'blocks-new-tab': 11, 'blocks-canvas': 12, 'lok-computer': 13, exst: 14, journal: 15,
+    },
+  },
   // Tablets and narrow windows: taller than a screen, so this one scrolls.
   {
     id: 'tablet',
