@@ -118,12 +118,8 @@
 }
 
 /* --- quote: lines of one quote sit close (1.5 cells, 30px), and the
-   attribution keeps a half cell of air, so the leading inside the quote
-   stays smaller than the gap to the next piece of information. --- */
-
-.card--quote .card-body {
-  gap: var(--half);
-}
+   attribution keeps the usual full cell of air (the .card-body gap), which
+   also makes the card come out at exactly 7 cells. --- */
 
 .card--quote blockquote {
   margin: 0;
